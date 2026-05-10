@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PromptCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect width="30" height="30" rx="8" fill="url(#hg)"/>
+        <path d="M8 10h9M8 15h6M8 20h8" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="22" cy="10" r="3" fill="white" opacity="0.9"/>
+        <path d="M20 18l2 2 4-4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b7cf8"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="header-title-block">
+        <span class="app-title">PromptCraft</span>
+        <span class="app-subtitle">AI Prompt Builder</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="savedCountBtn" aria-label="Сохранённые промпты">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="icon-btn-badge" id="savedCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ══ BUILDER PAGE ══ -->
+    <section class="page active" id="page-builder">
+      <div class="page-scroll">
+
+        <div class="builder-hero">
+          <h1 class="builder-title">Создай идеальный<br><em>промпт для ИИ</em></h1>
+          <p class="builder-desc">Выбери блоки — получи готовый промпт</p>
+        </div>
+
+        <!-- STEP 1: ROLE -->
+        <div class="builder-step" id="step-role">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <div class="step-info">
+              <p class="step-title">Роль ИИ</p>
+              <p class="step-desc">Кем должен быть ассистент?</p>
+            </div>
+            <div class="step-selected" id="roleSelected"></div>
+          </div>
+          <div class="chips-grid" id="roleChips">
+            <button class="chip" data-value="Опытный разработчик">👨‍💻 Разработчик</button>
+            <button class="chip" data-value="Маркетолог-эксперт">📣 Маркетолог</button>
+            <button class="chip" data-value="Копирайтер">✍️ Копирайтер</button>
+            <button class="chip" data-value="Бизнес-аналитик">📊 Аналитик</button>
+            <button class="chip" data-value="UX/UI дизайнер">🎨 Дизайнер</button>
+            <button class="chip" data-value="SEO-специалист">🔍 SEO</button>
+            <button class="chip" data-value="Продуктовый менеджер">🚀 Product Manager</button>
+            <button class="chip" data-value="Преподаватель">🎓 Учитель</button>
+            <button class="chip" data-value="Юрист">⚖️ Юрист</button>
+            <button class="chip" data-value="Психолог">🧠 Психолог</button>
+            <button class="chip custom-chip" data-custom="role">✏️ Своя роль</button>
+          </div>
+          <div class="custom-input-wrap" id="roleCustomWrap">
+            <input class="custom-input" id="roleCustomInput" type="text" placeholder="Например: опытный Data Scientist" maxlength="60">
+            <button class="custom-apply" id="roleCustomApply">OK</button>
+          </div>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <!-- STEP 2: TASK -->
+        <div class="builder-step" id="step-task">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <div class="step-info">
+              <p class="step-title">Задача</p>
+              <p class="step-desc">Что нужно сделать?</p>
+            </div>
+            <div class="step-selected" id="taskSelected"></div>
+          </div>
+          <div class="chips-grid" id="taskChips">
+            <button class="chip" data-value="написать код">💻 Написать код</button>
+            <button class="chip" data-value="проверить и улучшить код">🔍 Review кода</button>
+            <button class="chip" data-value="написать пост для соцсетей">📱 Пост в соцсети</button>
+            <button class="chip" data-value="составить план">📋 Составить план</button>
+            <button class="chip" data-value="написать продающий текст">💰 Продающий текст</button>
+            <button class="chip" data-value="объяснить концепцию простыми словами">💡 Объяснить просто</button>
+            <button class="chip" data-value="проанализировать и дать рекомендации">📈 Анализ + советы</button>
+            <button class="chip" data-value="написать email">📧 Написать email</button>
+            <button class="chip" data-value="придумать идеи">✨ Генерация идей</button>
+            <button class="chip" data-value="перевести и адаптировать текст">🌐 Перевод</button>
+            <button class="chip custom-chip" data-custom="task">✏️ Своя задача</button>
+          </div>
+          <div class="custom-input-wrap" id="taskCustomWrap">
+            <input class="custom-input" id="taskCustomInput" type="text" placeholder="Например: разработать стратегию выхода на рынок" maxlength="80">
+            <button class="custom-apply" id="taskCustomApply">OK</button>
+          </div>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <!-- STEP 3: FORMAT -->
+        <div class="builder-step" id="step-format">
+          <div class="step-header">
+            <div class="step-num">3</div>
+            <div class="step-info">
+              <p class="step-title">Формат ответа</p>
+              <p class="step-desc">Как должен выглядеть результат?</p>
+            </div>
+            <div class="step-selected" id="formatSelected"></div>
+          </div>
+          <div class="chips-grid" id="formatChips">
+            <button class="chip" data-value="нумерованный список с пояснениями">🔢 Нумер. список</button>
+            <button class="chip" data-value="маркированный список">• Маркер. список</button>
+            <button class="chip" data-value="структурированный текст с заголовками">📄 Структура</button>
+            <button class="chip" data-value="таблица с колонками">📊 Таблица</button>
+            <button class="chip" data-value="код с комментариями">👨‍💻 Код</button>
+            <button class="chip" data-value="короткий абзац">✂️ Кратко</button>
+            <button class="chip" data-value="развёрнутый текст">📝 Развёрнуто</button>
+            <button class="chip" data-value="пошаговая инструкция">📌 Пошагово</button>
+          </div>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <!-- STEP 4: STYLE -->
+        <div class="builder-step" id="step-style">
+          <div class="step-header">
+            <div class="step-num">4</div>
+            <div class="step-info">
+              <p class="step-title">Тон и стиль</p>
+              <p class="step-desc">Как должен говорить ИИ?</p>
+            </div>
+            <div class="step-selected" id="styleSelected"></div>
+          </div>
+          <div class="chips-grid" id="styleChips">
+            <button class="chip" data-value="профессионально и чётко">🎯 Профессионально</button>
+            <button class="chip" data-value="дружелюбно и доступно">😊 Дружелюбно</button>
+            <button class="chip" data-value="максимально кратко">⚡ Кратко</button>
+            <button class="chip" data-value="подробно с примерами">🔎 Подробно</button>
+            <button class="chip" data-value="строго и по делу">🧊 Строго</button>
+            <button class="chip" data-value="с юмором и лёгкостью">😄 С юмором</button>
+            <button class="chip" data-value="как для новичка">🌱 Для новичка</button>
+            <button class="chip" data-value="как для эксперта">🏆 Для эксперта</button>
+          </div>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <!-- STEP 5: CONTEXT -->
+        <div class="builder-step" id="step-context">
+          <div class="step-header">
+            <div class="step-num">5</div>
+            <div class="step-info">
+              <p class="step-title">Контекст <span class="optional-badge">необязательно</span></p>
+              <p class="step-desc">Детали, ограничения, пример</p>
+            </div>
+          </div>
+          <div class="textarea-wrap">
+            <textarea class="context-textarea" id="contextInput" placeholder="Например: пишу на Python 3.11, проект для e-commerce, нужно уложиться в 50 строк..." rows="3" maxlength="400"></textarea>
+            <span class="char-count"><span id="ctxUsed">0</span>/400</span>
+          </div>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <!-- EXTRA OPTIONS -->
+        <div class="builder-step">
+          <div class="step-header">
+            <div class="step-num">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+            </div>
+            <div class="step-info">
+              <p class="step-title">Модель</p>
+              <p class="step-desc">Под какой ИИ оптимизировать?</p>
+            </div>
+          </div>
+          <div class="chips-grid" id="modelChips">
+            <button class="chip chip-sm active" data-group="model" data-value="ChatGPT">ChatGPT</button>
+            <button class="chip chip-sm" data-group="model" data-value="Claude">Claude</button>
+            <button class="chip chip-sm" data-group="model" data-value="Gemini">Gemini</button>
+            <button class="chip chip-sm" data-group="model" data-value="Llama / локальная">🏠 Локальная</button>
+            <button class="chip chip-sm" data-group="model" data-value="Midjourney">🎨 Midjourney</button>
+          </div>
+        </div>
+
+        <!-- GENERATE BUTTON -->
+        <div class="generate-wrap">
+          <div class="required-hint" id="requiredHint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Выбери хотя бы Роль и Задачу
+          </div>
+          <button class="btn-generate" id="generateBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Сгенерировать промпт
+          </button>
+        </div>
+
+        <!-- RESULT CARD -->
+        <div class="result-card" id="resultCard">
+          <div class="result-header">
+            <div class="result-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Готовый промпт
+            </div>
+            <div class="result-actions">
+              <button class="result-action-btn" id="savePromptBtn" aria-label="Сохранить">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+              <button class="result-action-btn" id="copyBtn" aria-label="Скопировать">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="result-tags" id="resultTags"></div>
+          <div class="result-text" id="resultText"></div>
+          <div class="result-footer">
+            <span class="result-tokens" id="resultTokens"></span>
+            <button class="btn-reset" id="resetBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Сбросить
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ LIBRARY PAGE ══ -->
+    <section class="page" id="page-library">
+      <div class="page-scroll">
+        <div class="library-hero">
+          <h2 class="page-heading">Библиотека</h2>
+          <p class="library-desc">Готовые промпты — нажми чтобы использовать</p>
+        </div>
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div class="library-list" id="libraryList"></div>
+      </div>
+    </section>
+
+    <!-- ══ SAVED PAGE ══ -->
+    <section class="page" id="page-saved">
+      <div class="page-scroll">
+        <div class="history-header">
+          <h2 class="page-heading">Сохранённые</h2>
+          <span class="history-count" id="savedCountLabel">0</span>
+        </div>
+        <div class="saved-list" id="savedList"></div>
+        <div class="empty-state" id="emptySaved">
+          <div class="empty-icon">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.35"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <p class="empty-title">Пока пусто</p>
+          <p class="empty-desc">Создай промпт в конструкторе и сохрани его сюда</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" role="navigation">
+    <button class="nav-btn active" data-page="builder" aria-pressed="true">
+      <div class="nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <span>Конструктор</span>
+    </button>
+    <button class="nav-btn" data-page="library" aria-pressed="false">
+      <div class="nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <span>Библиотека</span>
+    </button>
+    <button class="nav-btn" data-page="saved" aria-pressed="false">
+      <div class="nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <span>Сохранённые</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
